@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>CineBot</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🤖 Chatbot Inteligente de Filmes 🎞🎥</h1>
+
+        <div id="chat"></div>
+
+        <div class="entrada">
+
+            <input type="text"
+                   id="mensagem"
+                   placeholder="Digite sua pergunta">
+
+            <button onclick="enviarMensagem()">
+                Enviar
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        async function enviarMensagem() {
+
+            let mensagem =
+                document.getElementById("mensagem").value;
+
+            let chat =
+                document.getElementById("chat");
+
+            chat.innerHTML += `
+                <div class="usuario">
+                    <b>Você:</b> ${mensagem}
+                </div>
+            `;
+
+            let resposta = await fetch("/chat", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    mensagem: mensagem
+                })
+
+            });
+
+            let dados = await resposta.json();
+
+            chat.innerHTML += `
+                <div class="bot">
+                    ${
+                      dados.imagem
+                      ? `<img src="${dados.imagem}" width="150">`
+                      : ""
+                     }
+                    <p>
+                       <b>Chatbot:</b> ${dados.resposta}
+                    </p>
+                </div>
+               `;
+
+            document.getElementById("mensagem").value = "";
+
+            chat.scrollTop = chat.scrollHeight;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

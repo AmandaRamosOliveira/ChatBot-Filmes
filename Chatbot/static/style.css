@@ -1,0 +1,73 @@
+body {
+
+    background-image: url("/static/imagens/fundo.jpg");
+    background-size: cover;
+    font-family: Arial;
+
+}
+
+.container {
+
+    width: 700px;
+    margin: auto;
+    margin-top: 40px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+
+}
+
+h1 {
+
+    text-align: center;
+
+}
+
+#chat {
+
+    height: 400px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+
+}
+
+.usuario {
+
+    background-color: #d1e7ff;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+
+}
+
+.bot {
+
+    background-color: #d4edda;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+
+}
+
+.entrada {
+
+    display: flex;
+
+}
+
+input {
+
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+
+}
+
+button {
+
+    padding: 10px 20px;
+    font-size: 16px;
+
+}
